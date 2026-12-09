@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "Track": {
+      "title": "Track",
+      "description": "A published music track visible in the global NOMUS catalog across PC, Android, and iOS.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Song title"
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Artist or creator name"
+        },
+        "album": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Album or single collection name"
+        },
+        "genre": {
+          "type": "string",
+          "enum": ["Electronic", "Lo-Fi", "Hip-Hop", "Pop", "Ambient", "Rock", "Indie", "R&B", "House", "Acoustic", "Other"],
+          "description": "Musical genre"
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Audio duration in seconds (1 to 3600)"
+        },
+        "coverUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120000,
+          "description": "Cover artwork path or compressed data URL"
+        },
+        "audioType": {
+          "type": "string",
+          "enum": ["chunks", "url"],
+          "description": "Whether audio is stored in Firestore subcollection chunks or an external HTTPS audio URL"
+        },
+        "audioUrl": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "External audio URL when audioType is url, empty string when chunks"
+        },
+        "chunkCount": {
+          "type": "number",
+          "description": "Total number of base64 audio chunks (0 for url, 1 to 32 for chunks)"
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64,
+          "description": "MIME type of the audio stream (e.g., audio/mpeg, audio/wav)"
+        },
+        "fileSizeBytes": {
+          "type": "number",
+          "description": "Size of uploaded audio file in bytes (0 to 12582912)"
+        },
+        "uploaderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the uploader"
+        },
+        "uploaderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public creator handle (no PII)"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "True when track is published and visible to all NOMUS listeners"
+        },
+        "playCount": {
+          "type": "number",
+          "description": "Total playback count"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "artist",
+        "album",
+        "genre",
+        "durationSec",
+        "coverUrl",
+        "audioType",
+        "audioUrl",
+        "chunkCount",
+        "mimeType",
+        "fileSizeBytes",
+        "uploaderUid",
+        "uploaderName",
+        "isPublic",
+        "playCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrackChunk": {
+      "title": "TrackChunk",
+      "description": "Base64-encoded binary slice of an uploaded audio file stored under its parent track.",
+      "type": "object",
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "index": {
+          "type": "number",
+          "description": "Zero-based chunk order index (0 to 31)"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 650000,
+          "description": "Base64-encoded slice of audio binary"
+        },
+        "uploaderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Mirrors track visibility for indexed chunk streaming"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackId",
+        "index",
+        "data",
+        "uploaderUid",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "UserLike": {
+      "title": "UserLike",
+      "description": "A user's liked track reference (private to the owner, no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "trackId", "createdAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "A user's personal playlist (private to the owner, bounded track list).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Bounded list of up to 100 track IDs"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "trackIds", "createdAt", "updatedAt"]
+    },
+    "ChatPublicMessage": {
+      "title": "ChatPublicMessage",
+      "description": "A real-time message in the global AXIAR Public Music Lounge (no PII).",
+      "type": "object",
+      "properties": {
+        "room": { "type": "string", "enum": ["public"] },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "senderPhotoUrl": { "type": "string", "maxLength": 500 },
+        "isHost": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "sharedTrackJson": { "type": "string", "maxLength": 2500 },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["room", "senderUid", "senderName", "senderPhotoUrl", "isHost", "text", "sharedTrackJson", "isPublic", "createdAt"]
+    },
+    "ChatPrivateThread": {
+      "title": "ChatPrivateThread",
+      "description": "Metadata for an isolated 1-on-1 private chat thread between a listener and the verified AXIAR Host.",
+      "type": "object",
+      "properties": {
+        "threadUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "userPhotoUrl": { "type": "string", "maxLength": 500 },
+        "lastMessage": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadUid", "userName", "userPhotoUrl", "lastMessage", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatPrivateMessage": {
+      "title": "ChatPrivateMessage",
+      "description": "A single message inside a listener's private 1-on-1 Host DM thread.",
+      "type": "object",
+      "properties": {
+        "room": { "type": "string", "enum": ["private"] },
+        "threadUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "senderPhotoUrl": { "type": "string", "maxLength": 500 },
+        "isHost": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "sharedTrackJson": { "type": "string", "maxLength": 2500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["room", "threadUid", "senderUid", "senderName", "senderPhotoUrl", "isHost", "text", "sharedTrackJson", "createdAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Public wall or private-to-Host feedback and song request with optional Host reply.",
+      "type": "object",
+      "properties": {
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "category": { "type": "string", "enum": ["feedback", "song-request", "bug", "feature"] },
+        "rating": { "type": "number" },
+        "message": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorPhotoUrl": { "type": "string", "maxLength": 500 },
+        "isHost": { "type": "boolean" },
+        "hostReply": { "type": "string", "maxLength": 600 },
+        "hostReplyAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visibility", "category", "rating", "message", "authorUid", "authorName", "authorPhotoUrl", "isHost", "hostReply", "hostReplyAtMs", "createdAt", "updatedAt"]
+    },
+    "LivePresence": {
+      "title": "LivePresence",
+      "description": "Real-time public listening status for Live Listeners & Listen Along across Windows PC .exe and Web (strictly no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "platform": { "type": "string", "enum": ["windows-exe", "web-desktop", "mobile"] },
+        "isHost": { "type": "boolean" },
+        "isPlaying": { "type": "boolean" },
+        "trackId": { "type": "string", "maxLength": 128 },
+        "trackTitle": { "type": "string", "maxLength": 120 },
+        "trackArtist": { "type": "string", "maxLength": 100 },
+        "trackAlbum": { "type": "string", "maxLength": 100 },
+        "trackCoverUrl": { "type": "string", "maxLength": 500 },
+        "trackDurationSec": { "type": "number" },
+        "trackPositionSec": { "type": "number" },
+        "trackUpdatedAtMs": { "type": "number" },
+        "theme": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "qualityTier": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "languagesCsv": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "platform",
+        "isHost",
+        "isPlaying",
+        "trackId",
+        "trackTitle",
+        "trackArtist",
+        "trackAlbum",
+        "trackCoverUrl",
+        "trackDurationSec",
+        "trackPositionSec",
+        "trackUpdatedAtMs",
+        "theme",
+        "qualityTier",
+        "languagesCsv",
+        "isPublic",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/Track" },
+      "description": "Global NOMUS music catalog. Published tracks (isPublic == true) are listed for every user who opens or downloads NOMUS."
+    },
+    "/tracks/{trackId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/TrackChunk" },
+      "description": "Audio binary base64 slices belonging to an uploaded track."
+    },
+    "/users/{userId}/likes/{trackId}": {
+      "schema": { "$ref": "#/entities/UserLike" },
+      "description": "Owner-only liked track references."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "Owner-only playlists with bounded track ID arrays."
+    },
+    "/chat_public/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatPublicMessage" },
+      "description": "Real-time global AXIAR Public Lounge chat messages across Web and Desktop."
+    },
+    "/chat_private/{threadUid}": {
+      "schema": { "$ref": "#/entities/ChatPrivateThread" },
+      "description": "Private 1-on-1 chat thread metadata strictly isolated to thread owner and verified Host."
+    },
+    "/chat_private/{threadUid}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatPrivateMessage" },
+      "description": "Private 1-on-1 messages strictly isolated to thread owner and verified Host."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Public wall and private-to-Host feedback entries with Host-only reply capability."
+    },
+    "/live_presence/{presenceId}": {
+      "schema": { "$ref": "#/entities/LivePresence" },
+      "description": "Global active listener presence & Listen Along state across PC .exe and Web (no PII)."
+    }
+  }
+}

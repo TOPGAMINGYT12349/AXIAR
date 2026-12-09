@@ -1,0 +1,611 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Pillar 3: Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Host-only publishing & admin privilege strictly bound to verified owner email or admins collection
+    function isHost() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'pratyaksh.tyagi24@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidGenre(genre) {
+      return genre in [
+        'Electronic',
+        'Lo-Fi',
+        'Hip-Hop',
+        'Pop',
+        'Ambient',
+        'Rock',
+        'Indie',
+        'R&B',
+        'House',
+        'Acoustic',
+        'Other'
+      ];
+    }
+
+    // --- Pillar 2: Validation Blueprints ---
+    function isValidTrack(data) {
+      return data.keys().hasAll([
+        'title',
+        'artist',
+        'album',
+        'genre',
+        'durationSec',
+        'coverUrl',
+        'audioType',
+        'audioUrl',
+        'chunkCount',
+        'mimeType',
+        'fileSizeBytes',
+        'uploaderUid',
+        'uploaderName',
+        'isPublic',
+        'playCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title',
+        'artist',
+        'album',
+        'genre',
+        'durationSec',
+        'coverUrl',
+        'audioType',
+        'audioUrl',
+        'chunkCount',
+        'mimeType',
+        'fileSizeBytes',
+        'uploaderUid',
+        'uploaderName',
+        'isPublic',
+        'playCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+      data.artist is string && data.artist.size() >= 1 && data.artist.size() <= 100 &&
+      data.album is string && data.album.size() >= 1 && data.album.size() <= 100 &&
+      data.genre is string && isValidGenre(data.genre) &&
+      data.durationSec is number && data.durationSec >= 1 && data.durationSec <= 3600 &&
+      data.coverUrl is string && data.coverUrl.size() >= 1 && data.coverUrl.size() <= 120000 &&
+      data.audioType is string && data.audioType in ['chunks', 'url'] &&
+      data.audioUrl is string && data.audioUrl.size() <= 2000 &&
+      (
+        (data.audioType == 'url' && data.audioUrl.size() >= 8 && data.audioUrl.matches('^https://.*') && data.chunkCount == 0) ||
+        (data.audioType == 'chunks' && data.audioUrl.size() == 0 && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 32)
+      ) &&
+      data.mimeType is string && data.mimeType.size() >= 5 && data.mimeType.size() <= 64 &&
+      data.fileSizeBytes is int && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 12582912 &&
+      isValidId(data.uploaderUid) &&
+      data.uploaderName is string && data.uploaderName.size() >= 1 && data.uploaderName.size() <= 60 &&
+      data.isPublic is bool &&
+      data.playCount is int && data.playCount >= 0 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidTrackChunk(data, trackId) {
+      return data.keys().hasAll(['trackId', 'index', 'data', 'uploaderUid', 'isPublic', 'createdAt']) &&
+      data.keys().hasOnly(['trackId', 'index', 'data', 'uploaderUid', 'isPublic', 'createdAt']) &&
+      isValidId(data.trackId) && data.trackId == trackId &&
+      data.index is int && data.index >= 0 && data.index <= 31 &&
+      data.data is string && data.data.size() >= 1 && data.data.size() <= 650000 &&
+      isValidId(data.uploaderUid) &&
+      data.isPublic is bool &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidUserLike(data, userId, trackId) {
+      return data.keys().hasAll(['userId', 'trackId', 'createdAt']) &&
+      data.keys().hasOnly(['userId', 'trackId', 'createdAt']) &&
+      isValidId(data.userId) && data.userId == userId &&
+      isValidId(data.trackId) && data.trackId == trackId &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidUserPlaylist(data, userId) {
+      return data.keys().hasAll(['userId', 'name', 'trackIds', 'createdAt', 'updatedAt']) &&
+      data.keys().hasOnly(['userId', 'name', 'trackIds', 'createdAt', 'updatedAt']) &&
+      isValidId(data.userId) && data.userId == userId &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.trackIds is list && data.trackIds.size() <= 100 &&
+      (data.trackIds.size() == 0 || (data.trackIds[0] is string && data.trackIds[0].size() >= 1 && data.trackIds[0].size() <= 128)) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidChatPublicMessage(data) {
+      return data.keys().hasAll([
+        'room',
+        'senderUid',
+        'senderName',
+        'senderPhotoUrl',
+        'isHost',
+        'text',
+        'sharedTrackJson',
+        'isPublic',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'room',
+        'senderUid',
+        'senderName',
+        'senderPhotoUrl',
+        'isHost',
+        'text',
+        'sharedTrackJson',
+        'isPublic',
+        'createdAt'
+      ]) &&
+      data.room == 'public' &&
+      isValidId(data.senderUid) &&
+      data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 60 &&
+      data.senderPhotoUrl is string && data.senderPhotoUrl.size() <= 500 &&
+      data.isHost is bool &&
+      data.text is string && data.text.size() >= 1 && data.text.size() <= 600 &&
+      data.sharedTrackJson is string && data.sharedTrackJson.size() <= 2500 &&
+      data.isPublic is bool &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidChatPrivateThread(data, threadUid) {
+      return data.keys().hasAll([
+        'threadUid',
+        'userName',
+        'userPhotoUrl',
+        'lastMessage',
+        'messageCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'threadUid',
+        'userName',
+        'userPhotoUrl',
+        'lastMessage',
+        'messageCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.threadUid) && data.threadUid == threadUid &&
+      data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 60 &&
+      data.userPhotoUrl is string && data.userPhotoUrl.size() <= 500 &&
+      data.lastMessage is string && data.lastMessage.size() >= 1 && data.lastMessage.size() <= 800 &&
+      data.messageCount is int && data.messageCount >= 1 && data.messageCount <= 100000 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidChatPrivateMessage(data, threadUid) {
+      return data.keys().hasAll([
+        'room',
+        'threadUid',
+        'senderUid',
+        'senderName',
+        'senderPhotoUrl',
+        'isHost',
+        'text',
+        'sharedTrackJson',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'room',
+        'threadUid',
+        'senderUid',
+        'senderName',
+        'senderPhotoUrl',
+        'isHost',
+        'text',
+        'sharedTrackJson',
+        'createdAt'
+      ]) &&
+      data.room == 'private' &&
+      isValidId(data.threadUid) && data.threadUid == threadUid &&
+      isValidId(data.senderUid) &&
+      data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 60 &&
+      data.senderPhotoUrl is string && data.senderPhotoUrl.size() <= 500 &&
+      data.isHost is bool &&
+      data.text is string && data.text.size() >= 1 && data.text.size() <= 800 &&
+      data.sharedTrackJson is string && data.sharedTrackJson.size() <= 2500 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidFeedbackEntry(data) {
+      return data.keys().hasAll([
+        'visibility',
+        'category',
+        'rating',
+        'message',
+        'authorUid',
+        'authorName',
+        'authorPhotoUrl',
+        'isHost',
+        'hostReply',
+        'hostReplyAtMs',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'visibility',
+        'category',
+        'rating',
+        'message',
+        'authorUid',
+        'authorName',
+        'authorPhotoUrl',
+        'isHost',
+        'hostReply',
+        'hostReplyAtMs',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.visibility is string && data.visibility in ['public', 'private'] &&
+      data.category is string && data.category in ['feedback', 'song-request', 'bug', 'feature'] &&
+      data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+      data.message is string && data.message.size() >= 2 && data.message.size() <= 800 &&
+      isValidId(data.authorUid) &&
+      data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60 &&
+      data.authorPhotoUrl is string && data.authorPhotoUrl.size() <= 500 &&
+      data.isHost is bool &&
+      data.hostReply is string && data.hostReply.size() <= 600 &&
+      data.hostReplyAtMs is int && data.hostReplyAtMs >= 0 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidLivePresence(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'platform',
+        'isHost',
+        'isPlaying',
+        'trackId',
+        'trackTitle',
+        'trackArtist',
+        'trackAlbum',
+        'trackCoverUrl',
+        'trackDurationSec',
+        'trackPositionSec',
+        'trackUpdatedAtMs',
+        'theme',
+        'qualityTier',
+        'languagesCsv',
+        'isPublic',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'platform',
+        'isHost',
+        'isPlaying',
+        'trackId',
+        'trackTitle',
+        'trackArtist',
+        'trackAlbum',
+        'trackCoverUrl',
+        'trackDurationSec',
+        'trackPositionSec',
+        'trackUpdatedAtMs',
+        'theme',
+        'qualityTier',
+        'languagesCsv',
+        'isPublic',
+        'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+      data.platform is string && data.platform in ['windows-exe', 'web-desktop', 'mobile'] &&
+      data.isHost is bool &&
+      data.isPlaying is bool &&
+      data.trackId is string && data.trackId.size() <= 128 &&
+      data.trackTitle is string && data.trackTitle.size() <= 120 &&
+      data.trackArtist is string && data.trackArtist.size() <= 100 &&
+      data.trackAlbum is string && data.trackAlbum.size() <= 100 &&
+      data.trackCoverUrl is string && data.trackCoverUrl.size() <= 500 &&
+      data.trackDurationSec is int && data.trackDurationSec >= 0 && data.trackDurationSec <= 3600 &&
+      data.trackPositionSec is int && data.trackPositionSec >= 0 && data.trackPositionSec <= 3600 &&
+      data.trackUpdatedAtMs is int && data.trackUpdatedAtMs >= 0 &&
+      data.theme is string && data.theme.size() >= 1 && data.theme.size() <= 48 &&
+      data.qualityTier is string && data.qualityTier.size() >= 1 && data.qualityTier.size() <= 24 &&
+      data.languagesCsv is string && data.languagesCsv.size() <= 120 &&
+      data.isPublic is bool &&
+      data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /tracks/{trackId} ---
+    match /tracks/{trackId} {
+      // Published tracks are readable by every listener who downloads NOMUS; unpublished drafts only by Host
+      allow get: if isValidId(trackId) && (
+        existing().isPublic == true ||
+        isHost()
+      );
+
+      // Pillar 8: Secure List Query explicitly evaluating resource.data (no get/exists)
+      allow list: if resource.data.isPublic == true;
+
+      // HOST-ONLY CREATE: Only the verified NOMUS host can upload songs
+      allow create: if isHost() &&
+        isValidId(trackId) &&
+        isValidTrack(incoming()) &&
+        incoming().uploaderUid == request.auth.uid &&
+        incoming().playCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      // Pillar 4: Action-based tiered updates wrapped by validation helper
+      allow update: if isVerifiedUser() &&
+        isValidId(trackId) &&
+        isValidTrack(incoming()) &&
+        incoming().uploaderUid == existing().uploaderUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action 1 (Host Only): Publish uploaded track after chunks complete
+          (
+            isHost() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['isPublic', 'chunkCount', 'updatedAt'])
+          ) ||
+          // Action 2 (Host Only): Edit track metadata
+          (
+            isHost() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'artist', 'album', 'genre', 'coverUrl', 'updatedAt'])
+          ) ||
+          // Action 3 (Any Verified Listener): Increment playCount by exactly +1
+          (
+            existing().isPublic == true &&
+            incoming().playCount == existing().playCount + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['playCount', 'updatedAt'])
+          )
+        );
+
+      // HOST-ONLY DELETE
+      allow delete: if isHost() && isValidId(trackId);
+
+      // --- Subcollection: /tracks/{trackId}/chunks/{chunkId} ---
+      match /chunks/{chunkId} {
+        // Pillar 1: Master Gate checks parent track visibility or host privilege
+        allow get: if isValidId(trackId) && isValidId(chunkId) && (
+          get(/databases/$(database)/documents/tracks/$(trackId)).data.isPublic == true ||
+          isHost()
+        );
+
+        // Pillar 8: List strictly evaluates resource.data without get()
+        allow list: if resource.data.isPublic == true;
+
+        // HOST-ONLY CHUNK CREATE with Master Gate verifying parent track exists and belongs to host
+        allow create: if isHost() &&
+          isValidId(trackId) &&
+          isValidId(chunkId) &&
+          isValidTrackChunk(incoming(), trackId) &&
+          incoming().uploaderUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/tracks/$(trackId)) &&
+          get(/databases/$(database)/documents/tracks/$(trackId)).data.uploaderUid == request.auth.uid;
+
+        allow update: if false;
+
+        // HOST-ONLY CHUNK DELETE
+        allow delete: if isHost() && isValidId(trackId) && isValidId(chunkId);
+      }
+    }
+
+    // --- Collection: /users/{userId}/likes/{trackId} ---
+    match /users/{userId}/likes/{trackId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(trackId) && request.auth.uid == userId;
+      allow list: if isSignedIn() && request.auth.uid == userId && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(trackId) &&
+        request.auth.uid == userId &&
+        isValidUserLike(incoming(), userId, trackId) &&
+        incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(trackId) &&
+        request.auth.uid == userId;
+    }
+
+    // --- Collection: /users/{userId}/playlists/{playlistId} ---
+    match /users/{userId}/playlists/{playlistId} {
+      allow get: if isSignedIn() && isValidId(userId) && isValidId(playlistId) && request.auth.uid == userId;
+      allow list: if isSignedIn() && request.auth.uid == userId && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(playlistId) &&
+        request.auth.uid == userId &&
+        isValidUserPlaylist(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(playlistId) &&
+        request.auth.uid == userId &&
+        isValidUserPlaylist(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'trackIds', 'updatedAt']);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidId(playlistId) &&
+        request.auth.uid == userId;
+    }
+
+    // --- Collection: /chat_public/{messageId} ---
+    match /chat_public/{messageId} {
+      allow get: if isValidId(messageId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(messageId) &&
+        isValidChatPublicMessage(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().isHost == isHost() &&
+        incoming().isPublic == true &&
+        incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isHost() && isValidId(messageId);
+    }
+
+    // --- Collection: /chat_private/{threadUid} ---
+    match /chat_private/{threadUid} {
+      allow get: if isSignedIn() && isValidId(threadUid) && (
+        request.auth.uid == threadUid ||
+        isHost()
+      );
+
+      allow list: if isSignedIn() && (
+        resource.data.threadUid == request.auth.uid ||
+        isHost()
+      );
+
+      allow create: if isVerifiedUser() &&
+        isValidId(threadUid) &&
+        (request.auth.uid == threadUid || isHost()) &&
+        isValidChatPrivateThread(incoming(), threadUid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(threadUid) &&
+        (request.auth.uid == threadUid || isHost()) &&
+        isValidChatPrivateThread(incoming(), threadUid) &&
+        incoming().threadUid == existing().threadUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'userName',
+          'userPhotoUrl',
+          'lastMessage',
+          'messageCount',
+          'updatedAt'
+        ]);
+
+      allow delete: if isHost() && isValidId(threadUid);
+
+      // --- Subcollection: /chat_private/{threadUid}/messages/{messageId} ---
+      match /messages/{messageId} {
+        allow get: if isSignedIn() && isValidId(threadUid) && isValidId(messageId) && (
+          request.auth.uid == threadUid ||
+          isHost()
+        );
+
+        allow list: if isSignedIn() && (
+          (request.auth.uid == threadUid && resource.data.threadUid == request.auth.uid) ||
+          (isHost() && resource.data.threadUid == threadUid)
+        );
+
+        // Pillar 1: Master Gate verifies parent thread exists
+        allow create: if isVerifiedUser() &&
+          isValidId(threadUid) &&
+          isValidId(messageId) &&
+          (request.auth.uid == threadUid || isHost()) &&
+          exists(/databases/$(database)/documents/chat_private/$(threadUid)) &&
+          isValidChatPrivateMessage(incoming(), threadUid) &&
+          incoming().senderUid == request.auth.uid &&
+          incoming().isHost == isHost() &&
+          incoming().createdAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isHost() && isValidId(threadUid) && isValidId(messageId);
+      }
+    }
+
+    // --- Collection: /feedback/{feedbackId} ---
+    match /feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId) && (
+        existing().visibility == 'public' ||
+        (isSignedIn() && (existing().authorUid == request.auth.uid || isHost()))
+      );
+
+      allow list: if resource.data.visibility == 'public' || (
+        isSignedIn() && (
+          resource.data.authorUid == request.auth.uid ||
+          isHost()
+        )
+      );
+
+      allow create: if isVerifiedUser() &&
+        isValidId(feedbackId) &&
+        isValidFeedbackEntry(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().isHost == isHost() &&
+        incoming().hostReply == '' &&
+        incoming().hostReplyAtMs == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isHost() &&
+        isValidId(feedbackId) &&
+        isValidFeedbackEntry(incoming()) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['hostReply', 'hostReplyAtMs', 'updatedAt']);
+
+      allow delete: if isHost() && isValidId(feedbackId);
+    }
+
+    // --- Collection: /live_presence/{presenceId} ---
+    match /live_presence/{presenceId} {
+      allow get: if isValidId(presenceId) && existing().isPublic == true;
+      allow list: if resource.data.isPublic == true;
+
+      allow create, update: if isVerifiedUser() &&
+        isValidId(presenceId) &&
+        request.auth.uid == presenceId &&
+        isValidLivePresence(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().isHost == isHost() &&
+        incoming().isPublic == true &&
+        incoming().updatedAt == request.time;
+
+      allow delete: if isValidId(presenceId) && (
+        (isSignedIn() && request.auth.uid == presenceId) ||
+        isHost()
+      );
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NOMUS",
+  "description": "Cross-platform 60/120 FPS music streaming and community song upload app for PC, Android, and iOS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

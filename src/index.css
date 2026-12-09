@@ -1,0 +1,1234 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  :root[data-theme="amoled-dark"] {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-dot: 'DotGothic16', 'JetBrains Mono', monospace;
+    --heading-tracking: -0.025em;
+    --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* AMOLED Dark — Pure black OLED canvas, deep obsidian surfaces, brushed gold */
+    --bg-canvas: #000000;
+    --bg-canvas-image: none;
+    --bg-sidebar: #060709;
+    --bg-header: rgba(0, 0, 0, 0.9);
+    --bg-surface: #0c0e12;
+    --bg-surface-hover: #14171d;
+    --bg-elevated: #151820;
+    --bg-input: #0e1015;
+    --border-subtle: #1c2028;
+    --border-strong: #2c313d;
+    --text-primary: #f4f5f7;
+    --text-secondary: #9ca3af;
+    --text-muted: #767d8b;
+    --accent: #d8b35e;
+    --accent-hover: #e8c978;
+    --accent-contrast: #060709;
+    --accent-soft: rgba(216, 179, 94, 0.16);
+    --glass-blur: 0px;
+    --surface-shadow: none;
+    --surface-sheen: none;
+    --range-track: rgba(255, 255, 255, 0.14);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+    --visualizer-rgb: 216, 179, 94;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="liquid-glass"] {
+    /* Liquid Glass — Signature obsidian-sapphire frosted glass, ultra-premium Syne + Plus Jakarta Sans */
+    --font-display: 'Syne', 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --heading-tracking: -0.025em;
+    --bg-canvas: #060a14;
+    --bg-canvas-image:
+      radial-gradient(ellipse 78% 58% at 14% 8%, rgba(56, 189, 248, 0.25), transparent 62%),
+      radial-gradient(ellipse 68% 55% at 86% 18%, rgba(129, 140, 248, 0.22), transparent 64%),
+      radial-gradient(ellipse 72% 58% at 50% 96%, rgba(14, 165, 233, 0.16), transparent 65%),
+      linear-gradient(158deg, #050811 0%, #0a1326 48%, #060b17 100%);
+    --bg-sidebar: rgba(11, 18, 34, 0.56);
+    --bg-header: rgba(9, 15, 29, 0.64);
+    --bg-surface: rgba(255, 255, 255, 0.072);
+    --bg-surface-hover: rgba(255, 255, 255, 0.125);
+    --bg-elevated: rgba(255, 255, 255, 0.11);
+    --bg-input: rgba(11, 18, 34, 0.62);
+    --border-subtle: rgba(255, 255, 255, 0.15);
+    --border-strong: rgba(186, 230, 253, 0.28);
+    --text-primary: #f8fafc;
+    --text-secondary: #d5e2f2;
+    --text-muted: #9ab0ca;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-contrast: #03111f;
+    --accent-soft: rgba(56, 189, 248, 0.2);
+    --glass-blur: 24px;
+    --surface-shadow: 0 14px 38px rgba(2, 6, 23, 0.48), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    --range-track: rgba(255, 255, 255, 0.22);
+    --scrollbar-thumb: rgba(186, 230, 253, 0.26);
+    --visualizer-rgb: 56, 189, 248;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="clear-glass"] {
+    /* Clear Glass — Ultra-transparent crystal glass surfaces, luminous Manrope + DM Sans typography */
+    --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --heading-tracking: -0.028em;
+    --bg-canvas: #071220;
+    --bg-canvas-image:
+      radial-gradient(ellipse 68% 55% at 14% 12%, rgba(125, 211, 252, 0.34), transparent 60%),
+      radial-gradient(ellipse 60% 52% at 86% 18%, rgba(196, 181, 253, 0.26), transparent 60%),
+      radial-gradient(ellipse 75% 58% at 50% 94%, rgba(56, 189, 248, 0.22), transparent 64%),
+      linear-gradient(145deg, #071324 0%, #0d2038 46%, #09172b 100%);
+    --bg-sidebar: rgba(255, 255, 255, 0.055);
+    --bg-header: rgba(255, 255, 255, 0.065);
+    --bg-surface: rgba(255, 255, 255, 0.05);
+    --bg-surface-hover: rgba(255, 255, 255, 0.11);
+    --bg-elevated: rgba(255, 255, 255, 0.09);
+    --bg-input: rgba(255, 255, 255, 0.075);
+    --border-subtle: rgba(255, 255, 255, 0.2);
+    --border-strong: rgba(255, 255, 255, 0.36);
+    --text-primary: #ffffff;
+    --text-secondary: #e2f1ff;
+    --text-muted: #b0cbe6;
+    --accent: #7dd3fc;
+    --accent-hover: #bae6fd;
+    --accent-contrast: #041526;
+    --accent-soft: rgba(125, 211, 252, 0.2);
+    --glass-blur: 30px;
+    --surface-shadow: 0 16px 44px rgba(2, 10, 24, 0.36), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    --range-track: rgba(255, 255, 255, 0.28);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.3);
+    --visualizer-rgb: 125, 211, 252;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="nothing-ui"] {
+    /* Nothing UI — Stark monochrome black & white, crisp hairlines, DotGothic16 + Space Grotesk */
+    --font-display: 'DotGothic16', 'JetBrains Mono', monospace;
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --heading-tracking: 0.04em;
+    --bg-canvas: #000000;
+    --bg-canvas-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    --bg-sidebar: #050505;
+    --bg-header: rgba(0, 0, 0, 0.94);
+    --bg-surface: #0b0b0b;
+    --bg-surface-hover: #141414;
+    --bg-elevated: #161616;
+    --bg-input: #0a0a0a;
+    --border-subtle: #242424;
+    --border-strong: #3d3d3d;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #828282;
+    --accent: #d71921;
+    --accent-hover: #ef2b33;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(215, 25, 33, 0.18);
+    --glass-blur: 0px;
+    --surface-shadow: none;
+    --surface-sheen: none;
+    --range-track: rgba(255, 255, 255, 0.22);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.24);
+    --visualizer-rgb: 255, 255, 255;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="modern-light"] {
+    /* Modern Light — Crisp white surfaces, editorial Bricolage Grotesque + Plus Jakarta Sans */
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --heading-tracking: -0.03em;
+    --bg-canvas: #f4f6f9;
+    --bg-canvas-image: none;
+    --bg-sidebar: #ffffff;
+    --bg-header: rgba(255, 255, 255, 0.88);
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #f1f5f9;
+    --bg-elevated: #f1f5f9;
+    --bg-input: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #0f172a;
+    --accent-hover: #1e293b;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(15, 23, 42, 0.08);
+    --glass-blur: 10px;
+    --surface-shadow: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --surface-sheen: none;
+    --range-track: rgba(15, 23, 42, 0.15);
+    --scrollbar-thumb: rgba(15, 23, 42, 0.2);
+    --visualizer-rgb: 15, 23, 42;
+    color-scheme: light;
+  }
+
+  /* =====================================================================
+     MARVEL MULTIVERSE EDITION THEMES
+     ===================================================================== */
+
+  :root[data-theme="marvel-ironman"] {
+    /* Iron Man MK-LXXXV — Stark crimson-gold armor, Orbitron + Rajdhani HUD typography */
+    --font-display: 'Orbitron', 'Outfit', sans-serif;
+    --font-sans: 'Rajdhani', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.02em;
+    --bg-canvas: #0b0305;
+    --bg-canvas-image:
+      radial-gradient(circle at 82% 14%, rgba(56, 189, 248, 0.2), transparent 36%),
+      radial-gradient(ellipse 70% 55% at 15% 18%, rgba(185, 28, 28, 0.34), transparent 62%),
+      radial-gradient(ellipse 65% 50% at 65% 92%, rgba(245, 158, 11, 0.16), transparent 62%),
+      linear-gradient(155deg, #0b0305 0%, #17060a 52%, #090408 100%);
+    --bg-sidebar: rgba(22, 7, 10, 0.84);
+    --bg-header: rgba(18, 5, 8, 0.82);
+    --bg-surface: rgba(42, 11, 16, 0.58);
+    --bg-surface-hover: rgba(127, 29, 29, 0.38);
+    --bg-elevated: rgba(69, 15, 22, 0.72);
+    --bg-input: rgba(20, 6, 9, 0.82);
+    --border-subtle: rgba(245, 158, 11, 0.24);
+    --border-strong: rgba(56, 189, 248, 0.42);
+    --text-primary: #fef7e5;
+    --text-secondary: #e7c9a0;
+    --text-muted: #b08b63;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-contrast: #120406;
+    --accent-soft: rgba(245, 158, 11, 0.2);
+    --glass-blur: 18px;
+    --surface-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.08);
+    --surface-sheen: inset 0 1px 0 rgba(251, 191, 36, 0.24);
+    --range-track: rgba(245, 158, 11, 0.24);
+    --scrollbar-thumb: rgba(245, 158, 11, 0.35);
+    --visualizer-rgb: 56, 189, 248;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="marvel-doom"] {
+    /* Doctor Doom — Latverian emerald fire, imperial Cinzel + Barlow typography */
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Barlow', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.03em;
+    --bg-canvas: #030906;
+    --bg-canvas-image:
+      radial-gradient(ellipse 68% 52% at 18% 12%, rgba(16, 185, 129, 0.24), transparent 60%),
+      radial-gradient(ellipse 58% 48% at 84% 24%, rgba(148, 163, 184, 0.14), transparent 58%),
+      radial-gradient(ellipse 72% 55% at 50% 95%, rgba(5, 150, 105, 0.2), transparent 62%),
+      linear-gradient(160deg, #020805 0%, #07160f 48%, #040908 100%);
+    --bg-sidebar: rgba(6, 18, 12, 0.86);
+    --bg-header: rgba(4, 14, 9, 0.84);
+    --bg-surface: rgba(12, 28, 20, 0.62);
+    --bg-surface-hover: rgba(16, 185, 129, 0.16);
+    --bg-elevated: rgba(18, 38, 28, 0.74);
+    --bg-input: rgba(6, 16, 11, 0.84);
+    --border-subtle: rgba(148, 163, 184, 0.24);
+    --border-strong: rgba(16, 185, 129, 0.44);
+    --text-primary: #ecfdf5;
+    --text-secondary: #b6cfc4;
+    --text-muted: #769487;
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --accent-contrast: #02130b;
+    --accent-soft: rgba(16, 185, 129, 0.2);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(16, 185, 129, 0.1);
+    --surface-sheen: inset 0 1px 0 rgba(226, 232, 240, 0.2);
+    --range-track: rgba(203, 213, 225, 0.2);
+    --scrollbar-thumb: rgba(16, 185, 129, 0.34);
+    --visualizer-rgb: 16, 185, 129;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="marvel-spiderman"] {
+    /* Spider-Man — Midnight red & cobalt suit energy, punchy Bricolage Grotesque typography */
+    --font-display: 'Bricolage Grotesque', 'Outfit', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --heading-tracking: -0.025em;
+    --bg-canvas: #050814;
+    --bg-canvas-image:
+      radial-gradient(ellipse 68% 50% at 16% 12%, rgba(239, 68, 68, 0.24), transparent 58%),
+      radial-gradient(ellipse 65% 55% at 86% 20%, rgba(37, 99, 235, 0.28), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 96%, rgba(220, 38, 38, 0.14), transparent 62%),
+      repeating-linear-gradient(
+        60deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 34px
+      ),
+      repeating-linear-gradient(
+        -60deg,
+        rgba(59, 130, 246, 0.03) 0px,
+        rgba(59, 130, 246, 0.03) 1px,
+        transparent 1px,
+        transparent 34px
+      );
+    --bg-sidebar: rgba(9, 14, 34, 0.84);
+    --bg-header: rgba(8, 12, 28, 0.82);
+    --bg-surface: rgba(17, 24, 52, 0.58);
+    --bg-surface-hover: rgba(37, 99, 235, 0.24);
+    --bg-elevated: rgba(24, 34, 72, 0.72);
+    --bg-input: rgba(8, 12, 28, 0.84);
+    --border-subtle: rgba(59, 130, 246, 0.26);
+    --border-strong: rgba(239, 68, 68, 0.44);
+    --text-primary: #f8fafc;
+    --text-secondary: #c7d2fe;
+    --text-muted: #8896bf;
+    --accent: #ef4444;
+    --accent-hover: #f87171;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(239, 68, 68, 0.2);
+    --glass-blur: 18px;
+    --surface-shadow: 0 12px 36px rgba(2, 6, 23, 0.58), 0 0 22px rgba(37, 99, 235, 0.12);
+    --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --range-track: rgba(59, 130, 246, 0.28);
+    --scrollbar-thumb: rgba(239, 68, 68, 0.38);
+    --visualizer-rgb: 239, 68, 68;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="marvel-captain"] {
+    /* Captain America — Vibranium shield aura, heroic condensed Oswald + Barlow typography */
+    --font-display: 'Oswald', 'Outfit', sans-serif;
+    --font-sans: 'Barlow', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.015em;
+    --bg-canvas: #050b18;
+    --bg-canvas-image:
+      radial-gradient(circle at 84% 16%, rgba(225, 29, 72, 0.22), transparent 36%),
+      radial-gradient(ellipse 68% 54% at 16% 18%, rgba(37, 99, 235, 0.32), transparent 62%),
+      radial-gradient(ellipse 62% 50% at 55% 95%, rgba(226, 232, 240, 0.12), transparent 60%),
+      linear-gradient(155deg, #050b18 0%, #0d1a38 52%, #070e20 100%);
+    --bg-sidebar: rgba(10, 20, 44, 0.84);
+    --bg-header: rgba(8, 16, 36, 0.82);
+    --bg-surface: rgba(16, 32, 66, 0.56);
+    --bg-surface-hover: rgba(37, 99, 235, 0.24);
+    --bg-elevated: rgba(23, 44, 88, 0.72);
+    --bg-input: rgba(8, 16, 34, 0.82);
+    --border-subtle: rgba(147, 197, 253, 0.24);
+    --border-strong: rgba(225, 29, 72, 0.46);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8ea4c8;
+    --accent: #e11d48;
+    --accent-hover: #fb7185;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(225, 29, 72, 0.2);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 36px rgba(2, 6, 23, 0.58), 0 0 22px rgba(59, 130, 246, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(226, 232, 240, 0.24);
+    --range-track: rgba(147, 197, 253, 0.26);
+    --scrollbar-thumb: rgba(225, 29, 72, 0.38);
+    --visualizer-rgb: 96, 165, 250;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="marvel-strange"] {
+    /* Doctor Strange — Sanctum obsidian-violet, mystic Cinzel serif + Plus Jakarta Sans */
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --heading-tracking: 0.025em;
+    --bg-canvas: #0b0514;
+    --bg-canvas-image:
+      radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.24), transparent 38%),
+      radial-gradient(ellipse 70% 55% at 18% 16%, rgba(126, 34, 206, 0.32), transparent 62%),
+      radial-gradient(ellipse 65% 52% at 50% 94%, rgba(217, 119, 6, 0.18), transparent 62%),
+      linear-gradient(155deg, #090412 0%, #170a2b 50%, #0d0618 100%);
+    --bg-sidebar: rgba(18, 9, 34, 0.84);
+    --bg-header: rgba(14, 7, 26, 0.82);
+    --bg-surface: rgba(30, 17, 51, 0.58);
+    --bg-surface-hover: rgba(126, 34, 206, 0.24);
+    --bg-elevated: rgba(42, 22, 70, 0.72);
+    --bg-input: rgba(16, 8, 30, 0.84);
+    --border-subtle: rgba(245, 158, 11, 0.24);
+    --border-strong: rgba(251, 191, 36, 0.48);
+    --text-primary: #fef9ee;
+    --text-secondary: #e2d4f0;
+    --text-muted: #a68ec2;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-contrast: #14081c;
+    --accent-soft: rgba(245, 158, 11, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 38px rgba(4, 2, 12, 0.62), 0 0 26px rgba(245, 158, 11, 0.12);
+    --surface-sheen: inset 0 1px 0 rgba(251, 191, 36, 0.28);
+    --range-track: rgba(245, 158, 11, 0.26);
+    --scrollbar-thumb: rgba(245, 158, 11, 0.38);
+    --visualizer-rgb: 245, 158, 11;
+    color-scheme: dark;
+  }
+
+  /* =====================================================================
+     STRANGER THINGS — DUAL DIMENSION THEMES
+     ===================================================================== */
+
+  :root[data-theme="stranger-hawkins"] {
+    /* Hawkins 1983 (Right-Side Up) — 80s cinema Playfair Display + DM Sans typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --heading-tracking: -0.01em;
+    --bg-canvas: #0b0412;
+    --bg-canvas-image:
+      radial-gradient(ellipse 72% 52% at 20% 10%, rgba(244, 63, 94, 0.28), transparent 58%),
+      radial-gradient(ellipse 65% 52% at 84% 18%, rgba(56, 189, 248, 0.22), transparent 58%),
+      radial-gradient(ellipse 75% 48% at 50% 96%, rgba(225, 29, 72, 0.22), transparent 62%),
+      linear-gradient(170deg, #090310 0%, #190928 52%, #130616 100%);
+    --bg-sidebar: rgba(20, 8, 30, 0.84);
+    --bg-header: rgba(16, 6, 24, 0.84);
+    --bg-surface: rgba(34, 14, 48, 0.58);
+    --bg-surface-hover: rgba(244, 63, 94, 0.2);
+    --bg-elevated: rgba(46, 18, 62, 0.72);
+    --bg-input: rgba(16, 6, 26, 0.84);
+    --border-subtle: rgba(244, 63, 94, 0.26);
+    --border-strong: rgba(251, 113, 133, 0.5);
+    --text-primary: #fff1f2;
+    --text-secondary: #fecdd3;
+    --text-muted: #b88aa0;
+    --accent: #f43f5e;
+    --accent-hover: #fb7185;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(244, 63, 94, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 38px rgba(8, 2, 16, 0.62), 0 0 26px rgba(244, 63, 94, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(251, 113, 133, 0.26);
+    --range-track: rgba(244, 63, 94, 0.28);
+    --scrollbar-thumb: rgba(244, 63, 94, 0.4);
+    --visualizer-rgb: 244, 63, 94;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="stranger-upsidedown"] {
+    /* The Upside Down — Cold ash-blue abyss, atmospheric Playfair Display + Space Grotesk */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Space Grotesk', system-ui, sans-serif;
+    --heading-tracking: 0.005em;
+    --bg-canvas: #03070d;
+    --bg-canvas-image:
+      radial-gradient(ellipse 68% 48% at 80% 14%, rgba(220, 38, 38, 0.26), transparent 54%),
+      radial-gradient(ellipse 72% 58% at 18% 24%, rgba(51, 65, 85, 0.34), transparent 62%),
+      radial-gradient(ellipse 64% 48% at 50% 96%, rgba(153, 27, 27, 0.24), transparent 60%),
+      linear-gradient(165deg, #02050a 0%, #09121e 50%, #050911 100%);
+    --bg-sidebar: rgba(7, 14, 24, 0.86);
+    --bg-header: rgba(5, 10, 18, 0.84);
+    --bg-surface: rgba(13, 23, 38, 0.62);
+    --bg-surface-hover: rgba(220, 38, 38, 0.18);
+    --bg-elevated: rgba(19, 32, 50, 0.76);
+    --bg-input: rgba(6, 12, 22, 0.86);
+    --border-subtle: rgba(100, 116, 139, 0.28);
+    --border-strong: rgba(220, 38, 38, 0.48);
+    --text-primary: #e2e8f0;
+    --text-secondary: #b4c3d6;
+    --text-muted: #7688a1;
+    --accent: #ef4444;
+    --accent-hover: #f87171;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(220, 38, 38, 0.22);
+    --glass-blur: 20px;
+    --surface-shadow: 0 16px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(220, 38, 38, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(148, 163, 184, 0.18);
+    --range-track: rgba(148, 163, 184, 0.24);
+    --scrollbar-thumb: rgba(220, 38, 38, 0.42);
+    --visualizer-rgb: 239, 68, 68;
+    color-scheme: dark;
+  }
+
+  /* =====================================================================
+     THOR STORMBREAKER & ODINFORCE + MARVEL STUDIOS
+     ===================================================================== */
+
+  :root[data-theme="thor-odinforce"] {
+    /* Thor — Asgardian storm midnight, Bifrost electric cyan & Odinforce sovereign gold */
+    --font-display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+    --font-sans: 'Barlow', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.03em;
+    --bg-canvas: #030814;
+    --bg-canvas-image:
+      radial-gradient(ellipse 72% 52% at 84% 12%, rgba(56, 189, 248, 0.3), transparent 56%),
+      radial-gradient(ellipse 65% 50% at 14% 20%, rgba(250, 204, 21, 0.2), transparent 58%),
+      radial-gradient(ellipse 70% 52% at 50% 96%, rgba(37, 99, 235, 0.22), transparent 62%),
+      linear-gradient(160deg, #020612 0%, #09162e 50%, #050b18 100%);
+    --bg-sidebar: rgba(7, 16, 36, 0.84);
+    --bg-header: rgba(5, 13, 28, 0.84);
+    --bg-surface: rgba(12, 26, 54, 0.6);
+    --bg-surface-hover: rgba(56, 189, 248, 0.16);
+    --bg-elevated: rgba(18, 36, 72, 0.74);
+    --bg-input: rgba(6, 14, 32, 0.84);
+    --border-subtle: rgba(148, 163, 184, 0.24);
+    --border-strong: rgba(56, 189, 248, 0.52);
+    --text-primary: #f0f9ff;
+    --text-secondary: #cde4f7;
+    --text-muted: #82a3c4;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-contrast: #03111f;
+    --accent-soft: rgba(56, 189, 248, 0.22);
+    --glass-blur: 20px;
+    --surface-shadow: 0 16px 40px rgba(2, 6, 23, 0.68), 0 0 28px rgba(56, 189, 248, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(250, 204, 21, 0.26);
+    --range-track: rgba(125, 211, 252, 0.26);
+    --scrollbar-thumb: rgba(56, 189, 248, 0.42);
+    --visualizer-rgb: 56, 189, 248;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="marvel-studios"] {
+    /* Marvel Studios — Iconic cinema crimson, Infinity brushed gold, condensed Oswald display */
+    --font-display: 'Oswald', 'Outfit', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --heading-tracking: 0.025em;
+    --bg-canvas: #0c0305;
+    --bg-canvas-image:
+      radial-gradient(ellipse 74% 52% at 18% 12%, rgba(226, 54, 54, 0.34), transparent 58%),
+      radial-gradient(ellipse 62% 48% at 86% 18%, rgba(251, 191, 36, 0.2), transparent 56%),
+      radial-gradient(ellipse 70% 50% at 50% 96%, rgba(153, 27, 27, 0.24), transparent 62%),
+      linear-gradient(160deg, #0a0204 0%, #1d070b 52%, #0c0305 100%);
+    --bg-sidebar: rgba(24, 6, 10, 0.86);
+    --bg-header: rgba(18, 5, 8, 0.86);
+    --bg-surface: rgba(40, 10, 16, 0.62);
+    --bg-surface-hover: rgba(226, 54, 54, 0.2);
+    --bg-elevated: rgba(56, 14, 22, 0.74);
+    --bg-input: rgba(22, 6, 9, 0.86);
+    --border-subtle: rgba(226, 54, 54, 0.26);
+    --border-strong: rgba(251, 191, 36, 0.46);
+    --text-primary: #fff5f5;
+    --text-secondary: #f3cdd0;
+    --text-muted: #b88388;
+    --accent: #e23636;
+    --accent-hover: #f87171;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(226, 54, 54, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 38px rgba(0, 0, 0, 0.64), 0 0 24px rgba(226, 54, 54, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(251, 191, 36, 0.22);
+    --range-track: rgba(248, 113, 113, 0.26);
+    --scrollbar-thumb: rgba(226, 54, 54, 0.42);
+    --visualizer-rgb: 226, 54, 54;
+    color-scheme: dark;
+  }
+
+  /* =====================================================================
+     DC & GOTHAM COLLECTION (BATMAN & DC UNIVERSE)
+     ===================================================================== */
+
+  :root[data-theme="batman"] {
+    /* Batman — Gotham rain obsidian, Bat-Signal amber gold, angular Chakra Petch + Rajdhani */
+    --font-display: 'Chakra Petch', 'Rajdhani', sans-serif;
+    --font-sans: 'Rajdhani', 'DM Sans', sans-serif;
+    --heading-tracking: 0.025em;
+    --bg-canvas: #050609;
+    --bg-canvas-image:
+      radial-gradient(ellipse 64% 46% at 82% 10%, rgba(245, 183, 0, 0.22), transparent 54%),
+      radial-gradient(ellipse 72% 58% at 16% 24%, rgba(71, 85, 105, 0.22), transparent 60%),
+      linear-gradient(170deg, #040507 0%, #0d1017 52%, #05060a 100%);
+    --bg-sidebar: rgba(11, 13, 19, 0.88);
+    --bg-header: rgba(8, 10, 15, 0.88);
+    --bg-surface: rgba(18, 21, 30, 0.72);
+    --bg-surface-hover: rgba(245, 183, 0, 0.12);
+    --bg-elevated: rgba(26, 30, 42, 0.82);
+    --bg-input: rgba(10, 12, 18, 0.88);
+    --border-subtle: rgba(148, 163, 184, 0.18);
+    --border-strong: rgba(245, 183, 0, 0.44);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8492a6;
+    --accent: #f5b700;
+    --accent-hover: #fcd34d;
+    --accent-contrast: #06070a;
+    --accent-soft: rgba(245, 183, 0, 0.2);
+    --glass-blur: 18px;
+    --surface-shadow: 0 16px 42px rgba(0, 0, 0, 0.76), 0 0 22px rgba(245, 183, 0, 0.09);
+    --surface-sheen: inset 0 1px 0 rgba(245, 183, 0, 0.2);
+    --range-track: rgba(245, 183, 0, 0.24);
+    --scrollbar-thumb: rgba(245, 183, 0, 0.36);
+    --visualizer-rgb: 245, 183, 0;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="dc-universe"] {
+    /* DC Universe — Hall of Justice cosmic navy, Kryptonian blue & Lasso gold, Bebas Neue + Barlow */
+    --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+    --font-sans: 'Barlow', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.045em;
+    --bg-canvas: #030916;
+    --bg-canvas-image:
+      radial-gradient(ellipse 72% 52% at 18% 14%, rgba(37, 99, 235, 0.34), transparent 60%),
+      radial-gradient(ellipse 62% 46% at 84% 16%, rgba(234, 179, 8, 0.2), transparent 54%),
+      radial-gradient(ellipse 68% 52% at 50% 96%, rgba(14, 165, 233, 0.2), transparent 62%),
+      linear-gradient(160deg, #030814 0%, #0a1936 52%, #050c1d 100%);
+    --bg-sidebar: rgba(8, 19, 42, 0.86);
+    --bg-header: rgba(6, 15, 34, 0.86);
+    --bg-surface: rgba(14, 30, 62, 0.6);
+    --bg-surface-hover: rgba(56, 189, 248, 0.16);
+    --bg-elevated: rgba(20, 40, 80, 0.74);
+    --bg-input: rgba(7, 16, 36, 0.86);
+    --border-subtle: rgba(125, 211, 252, 0.22);
+    --border-strong: rgba(234, 179, 8, 0.48);
+    --text-primary: #f0f9ff;
+    --text-secondary: #c9def4;
+    --text-muted: #82a0c2;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-contrast: #031120;
+    --accent-soft: rgba(56, 189, 248, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 14px 38px rgba(2, 6, 23, 0.64), 0 0 26px rgba(37, 99, 235, 0.16);
+    --surface-sheen: inset 0 1px 0 rgba(234, 179, 8, 0.22);
+    --range-track: rgba(56, 189, 248, 0.26);
+    --scrollbar-thumb: rgba(56, 189, 248, 0.4);
+    --visualizer-rgb: 56, 189, 248;
+    color-scheme: dark;
+  }
+
+  /* =====================================================================
+     CINEMA & SERIES ICONS (WEDNESDAY, KING SRK, DUNE ARRAKIS)
+     ===================================================================== */
+
+  :root[data-theme="wednesday"] {
+    /* Wednesday — Nevermore Academy gothic obsidian, stained-glass violet & moonlight silver */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --heading-tracking: 0.015em;
+    --bg-canvas: #06040a;
+    --bg-canvas-image:
+      radial-gradient(ellipse 68% 52% at 84% 14%, rgba(168, 85, 247, 0.24), transparent 56%),
+      radial-gradient(ellipse 66% 52% at 16% 20%, rgba(148, 163, 184, 0.14), transparent 58%),
+      radial-gradient(ellipse 70% 50% at 50% 96%, rgba(88, 28, 135, 0.24), transparent 62%),
+      linear-gradient(165deg, #050308 0%, #110c1c 50%, #07050c 100%);
+    --bg-sidebar: rgba(13, 9, 22, 0.88);
+    --bg-header: rgba(10, 7, 18, 0.88);
+    --bg-surface: rgba(22, 16, 36, 0.64);
+    --bg-surface-hover: rgba(168, 85, 247, 0.16);
+    --bg-elevated: rgba(31, 23, 50, 0.76);
+    --bg-input: rgba(11, 8, 20, 0.88);
+    --border-subtle: rgba(203, 213, 225, 0.18);
+    --border-strong: rgba(168, 85, 247, 0.48);
+    --text-primary: #f5f3ff;
+    --text-secondary: #d4cde6;
+    --text-muted: #9389ab;
+    --accent: #a855f7;
+    --accent-hover: #c084fc;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(168, 85, 247, 0.22);
+    --glass-blur: 20px;
+    --surface-shadow: 0 16px 42px rgba(2, 1, 8, 0.74), 0 0 26px rgba(168, 85, 247, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(226, 232, 240, 0.2);
+    --range-track: rgba(192, 132, 252, 0.26);
+    --scrollbar-thumb: rgba(168, 85, 247, 0.4);
+    --visualizer-rgb: 168, 85, 247;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="king-srk"] {
+    /* KING · SRK Edition — Royal cinema velvet noir, molten crown gold & crimson spotlight */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --heading-tracking: -0.01em;
+    --bg-canvas: #090504;
+    --bg-canvas-image:
+      radial-gradient(ellipse 70% 52% at 82% 12%, rgba(234, 179, 8, 0.26), transparent 56%),
+      radial-gradient(ellipse 66% 52% at 16% 18%, rgba(220, 38, 38, 0.26), transparent 58%),
+      radial-gradient(ellipse 70% 50% at 50% 96%, rgba(161, 98, 7, 0.2), transparent 62%),
+      linear-gradient(160deg, #080403 0%, #190e0a 50%, #0b0505 100%);
+    --bg-sidebar: rgba(22, 12, 9, 0.86);
+    --bg-header: rgba(18, 10, 8, 0.86);
+    --bg-surface: rgba(34, 19, 13, 0.62);
+    --bg-surface-hover: rgba(234, 179, 8, 0.16);
+    --bg-elevated: rgba(48, 26, 18, 0.76);
+    --bg-input: rgba(18, 10, 8, 0.86);
+    --border-subtle: rgba(234, 179, 8, 0.22);
+    --border-strong: rgba(250, 204, 21, 0.5);
+    --text-primary: #fef9e7;
+    --text-secondary: #eadbc0;
+    --text-muted: #b09876;
+    --accent: #eab308;
+    --accent-hover: #facc15;
+    --accent-contrast: #120903;
+    --accent-soft: rgba(234, 179, 8, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 16px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(234, 179, 8, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(250, 204, 21, 0.28);
+    --range-track: rgba(234, 179, 8, 0.26);
+    --scrollbar-thumb: rgba(234, 179, 8, 0.42);
+    --visualizer-rgb: 234, 179, 8;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="dune"] {
+    /* Dune — Arrakis deep desert umber, burnt amber sandstorm & Fremen Spice Melange blue */
+    --font-display: 'Syncopate', 'Orbitron', sans-serif;
+    --font-sans: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+    --heading-tracking: 0.055em;
+    --bg-canvas: #0b0704;
+    --bg-canvas-image:
+      radial-gradient(ellipse 74% 52% at 84% 14%, rgba(217, 119, 6, 0.3), transparent 58%),
+      radial-gradient(ellipse 56% 44% at 16% 22%, rgba(56, 189, 248, 0.2), transparent 54%),
+      radial-gradient(ellipse 76% 52% at 50% 96%, rgba(180, 83, 9, 0.24), transparent 62%),
+      linear-gradient(165deg, #090603 0%, #1c120a 52%, #0c0805 100%);
+    --bg-sidebar: rgba(24, 15, 9, 0.86);
+    --bg-header: rgba(19, 12, 7, 0.86);
+    --bg-surface: rgba(36, 23, 14, 0.62);
+    --bg-surface-hover: rgba(217, 119, 6, 0.18);
+    --bg-elevated: rgba(48, 31, 18, 0.76);
+    --bg-input: rgba(20, 13, 8, 0.86);
+    --border-subtle: rgba(217, 119, 6, 0.25);
+    --border-strong: rgba(56, 189, 248, 0.46);
+    --text-primary: #faf0e6;
+    --text-secondary: #e2ccb5;
+    --text-muted: #a68b70;
+    --accent: #d97706;
+    --accent-hover: #f59e0b;
+    --accent-contrast: #0c0703;
+    --accent-soft: rgba(217, 119, 6, 0.22);
+    --glass-blur: 18px;
+    --surface-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 26px rgba(217, 119, 6, 0.14);
+    --surface-sheen: inset 0 1px 0 rgba(251, 191, 36, 0.22);
+    --range-track: rgba(217, 119, 6, 0.28);
+    --scrollbar-thumb: rgba(217, 119, 6, 0.44);
+    --visualizer-rgb: 56, 189, 248;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 240ms var(--ease-snappy), color 240ms var(--ease-snappy);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-canvas-image);
+    color: var(--text-primary);
+  }
+
+  :root[data-theme="nothing-ui"] body {
+    background-size: 20px 20px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
+  }
+
+  :root[data-theme="nothing-ui"] h1,
+  :root[data-theme="nothing-ui"] h2,
+  :root[data-theme="nothing-ui"] h3,
+  :root[data-theme="nothing-ui"] .nomus-dot-type {
+    font-family: var(--font-dot);
+    letter-spacing: 0.04em;
+  }
+
+  :root[data-theme="stranger-hawkins"] h1,
+  :root[data-theme="stranger-hawkins"] h2 {
+    text-shadow: 0 0 24px rgba(244, 63, 94, 0.34);
+  }
+
+  :root[data-theme="stranger-upsidedown"] h1,
+  :root[data-theme="stranger-upsidedown"] h2 {
+    text-shadow: 0 0 24px rgba(220, 38, 38, 0.36);
+  }
+
+  :root[data-theme="marvel-ironman"] h1,
+  :root[data-theme="marvel-ironman"] h2 {
+    text-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+  }
+
+  :root[data-theme="marvel-strange"] h1,
+  :root[data-theme="marvel-strange"] h2 {
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.28);
+  }
+
+  :root[data-theme="thor-odinforce"] h1,
+  :root[data-theme="thor-odinforce"] h2 {
+    text-shadow: 0 0 24px rgba(56, 189, 248, 0.42), 0 0 12px rgba(250, 204, 21, 0.25);
+  }
+
+  :root[data-theme="batman"] h1,
+  :root[data-theme="batman"] h2 {
+    text-shadow: 0 0 20px rgba(245, 183, 0, 0.3);
+  }
+
+  :root[data-theme="king-srk"] h1,
+  :root[data-theme="king-srk"] h2 {
+    text-shadow: 0 0 22px rgba(234, 179, 8, 0.34);
+  }
+
+  :root[data-theme="wednesday"] h1,
+  :root[data-theme="wednesday"] h2 {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.32);
+  }
+
+  :root[data-theme="dune"] h1,
+  :root[data-theme="dune"] h2 {
+    text-shadow: 0 0 20px rgba(217, 119, 6, 0.34);
+  }
+
+  :root[data-glass-intensity="crisp"] {
+    --glass-blur: 10px;
+  }
+
+  :root[data-glass-intensity="ultra"] {
+    --glass-blur: 32px;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Theme-aware surface helpers */
+.nomus-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--surface-sheen), var(--surface-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition: border-color 180ms var(--ease-snappy), background-color 180ms var(--ease-snappy), box-shadow 220ms var(--ease-snappy);
+}
+
+.nomus-sidebar {
+  background-color: var(--bg-sidebar);
+  border-color: var(--border-subtle);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.nomus-header {
+  background-color: var(--bg-header);
+  border-color: var(--border-subtle);
+  backdrop-filter: blur(max(12px, var(--glass-blur)));
+  -webkit-backdrop-filter: blur(max(12px, var(--glass-blur)));
+}
+
+/* Futuristic HUD accent glow for Iron Man, forged shimmer for Doom */
+:root[data-theme="marvel-ironman"] .nomus-surface:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.34), 0 0 26px rgba(56, 189, 248, 0.14);
+}
+
+:root[data-theme="marvel-doom"] .nomus-surface:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.28), 0 0 28px rgba(16, 185, 129, 0.18);
+}
+
+:root[data-theme="marvel-spiderman"] .nomus-surface:hover {
+  border-color: rgba(239, 68, 68, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 24px rgba(59, 130, 246, 0.18);
+}
+
+:root[data-theme="clear-glass"] .nomus-surface:hover {
+  border-color: rgba(255, 255, 255, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), 0 18px 46px rgba(2, 12, 28, 0.44);
+}
+
+:root[data-theme="marvel-captain"] .nomus-surface:hover {
+  border-color: rgba(225, 29, 72, 0.5);
+  box-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.32), 0 0 26px rgba(59, 130, 246, 0.2);
+}
+
+:root[data-theme="marvel-strange"] .nomus-surface:hover {
+  border-color: rgba(251, 191, 36, 0.56);
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.36), 0 0 28px rgba(245, 158, 11, 0.2);
+}
+
+:root[data-theme="stranger-hawkins"] .nomus-surface:hover {
+  border-color: rgba(251, 113, 133, 0.56);
+  box-shadow: inset 0 1px 0 rgba(251, 113, 133, 0.32), 0 0 28px rgba(244, 63, 94, 0.22);
+}
+
+:root[data-theme="stranger-upsidedown"] .nomus-surface:hover {
+  border-color: rgba(239, 68, 68, 0.52);
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.24), 0 0 30px rgba(220, 38, 38, 0.22);
+}
+
+:root[data-theme="thor-odinforce"] .nomus-surface:hover {
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.35), 0 0 30px rgba(56, 189, 248, 0.24);
+}
+
+:root[data-theme="marvel-studios"] .nomus-surface:hover {
+  border-color: rgba(226, 54, 54, 0.58);
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.32), 0 0 28px rgba(226, 54, 54, 0.22);
+}
+
+:root[data-theme="batman"] .nomus-surface:hover {
+  border-color: rgba(245, 183, 0, 0.56);
+  box-shadow: inset 0 1px 0 rgba(245, 183, 0, 0.32), 0 0 26px rgba(245, 183, 0, 0.16);
+}
+
+:root[data-theme="dc-universe"] .nomus-surface:hover {
+  border-color: rgba(56, 189, 248, 0.56);
+  box-shadow: inset 0 1px 0 rgba(234, 179, 8, 0.3), 0 0 28px rgba(37, 99, 235, 0.24);
+}
+
+:root[data-theme="wednesday"] .nomus-surface:hover {
+  border-color: rgba(168, 85, 247, 0.58);
+  box-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.28), 0 0 28px rgba(168, 85, 247, 0.22);
+}
+
+:root[data-theme="king-srk"] .nomus-surface:hover {
+  border-color: rgba(234, 179, 8, 0.6);
+  box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.38), 0 0 30px rgba(234, 179, 8, 0.22);
+}
+
+:root[data-theme="dune"] .nomus-surface:hover {
+  border-color: rgba(217, 119, 6, 0.58);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.28), 0 0 28px rgba(217, 119, 6, 0.22);
+}
+
+@keyframes axiar-lightning-flicker {
+  0%, 88%, 100% { opacity: 0.72; filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.7)); }
+  90% { opacity: 1; filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95)); }
+  93% { opacity: 0.45; }
+  96% { opacity: 1; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 1)); }
+}
+
+.axiar-lightning-flicker {
+  animation: axiar-lightning-flicker 3.2s ease-in-out infinite;
+}
+
+@keyframes axiar-crown-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.axiar-crown-float {
+  animation: axiar-crown-float 2.8s ease-in-out infinite;
+}
+
+/* Custom precision range input for audio scrubbing & volume */
+input[type='range'].nomus-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].nomus-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--range-track);
+}
+
+input[type='range'].nomus-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  margin-top: -5px;
+  border: 2px solid var(--bg-canvas);
+  transition: transform 150ms var(--ease-snappy);
+}
+
+input[type='range'].nomus-range:hover::-webkit-slider-thumb,
+input[type='range'].nomus-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+input[type='range'].nomus-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--range-track);
+}
+
+input[type='range'].nomus-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-canvas);
+  transition: transform 150ms var(--ease-snappy);
+}
+
+/* Animated equalizer bars for widget & active track rows */
+@keyframes axiar-eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.axiar-eq-bar {
+  transform-origin: bottom;
+  animation: axiar-eq-bounce 0.78s ease-in-out infinite;
+  will-change: transform;
+}
+
+.axiar-eq-bar-2 {
+  animation-duration: 0.64s;
+  animation-delay: -0.22s;
+}
+
+.axiar-eq-bar-3 {
+  animation-duration: 0.86s;
+  animation-delay: -0.46s;
+}
+
+/* Instant zero-blocking GPU view transition */
+@keyframes axiar-view-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.axiar-view-enter {
+  animation: axiar-view-enter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Arc Reactor subtle pulse */
+@keyframes axiar-arc-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.axiar-arc-pulse {
+  animation: axiar-arc-pulse 2.8s ease-in-out infinite;
+}
+
+/* Doctor Strange Eldritch Sling Ring slow rotation */
+@keyframes axiar-mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.axiar-mandala-spin {
+  animation: axiar-mandala-spin 36s linear infinite;
+}
+
+/* Stranger Things Upside Down drifting ash spores */
+@keyframes axiar-spore-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(26px, -110px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.axiar-spore {
+  animation: axiar-spore-float var(--spore-dur, 12s) ease-in-out var(--spore-delay, 0s) infinite;
+}
+
+/* Clear Glass drifting light caustic shimmer */
+@keyframes axiar-glass-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+.axiar-glass-drift {
+  animation: axiar-glass-drift 14s ease-in-out infinite;
+}
+
+/* Safe area helper for iOS/Android standalone PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Smooth compositor-only transition helper */
+.nomus-motion {
+  transition-property: transform, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile button click micro-animation (GPU compositor only) */
+.axiar-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.axiar-press:active {
+  transform: scale(0.95);
+}
+
+/* Beat-reactive GPU pulse driven by AudioVisualizerCanvas (--axiar-beat-scale / --axiar-beat-glow) */
+.axiar-beat-react {
+  transform: scale(var(--axiar-beat-scale, 1));
+  box-shadow: 0 0 calc(22px * var(--axiar-beat-glow, 0)) rgba(var(--visualizer-rgb, 216, 179, 94), calc(0.42 * var(--axiar-beat-glow, 0)));
+  transition: transform 70ms linear, box-shadow 90ms linear;
+  will-change: transform;
+}
+
+/* Performance Quality Tier Optimizations (Eliminates GPU lag on Low & Medium) */
+:root[data-quality="low"] {
+  --glass-blur: 0px !important;
+  --surface-shadow: none !important;
+}
+
+:root[data-quality="low"] .nomus-surface,
+:root[data-quality="low"] .nomus-sidebar,
+:root[data-quality="low"] .nomus-header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-quality="low"] .axiar-beat-react {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-quality="medium"] .nomus-surface {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+:root[data-quality="medium"] .nomus-sidebar,
+:root[data-quality="medium"] .nomus-header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:root[data-quality="peak"] .axiar-peak-glow {
+  box-shadow: 0 0 28px rgba(var(--visualizer-rgb, 216, 179, 94), 0.18);
+}
+
+/* Smooth GPU card lift and glow for album, artist, and playlist cards */
+.axiar-card-hover {
+  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.axiar-card-hover:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(var(--visualizer-rgb, 56, 189, 248), 0.22);
+}
+
+.axiar-card-hover:active {
+  transform: translate3d(0, -1px, 0) scale(0.985);
+}
+
+/* Smooth GPU track row hover and active glow */
+.axiar-row-hover {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease;
+}
+
+.axiar-row-hover:hover {
+  transform: translate3d(2px, 0, 0);
+}
+
+.axiar-row-active {
+  box-shadow: 0 10px 26px -14px rgba(var(--visualizer-rgb, 56, 189, 248), 0.42);
+}
+
+/* Subtle active play button glow */
+@keyframes axiar-play-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(var(--visualizer-rgb, 216, 179, 94), 0.35), 0 6px 18px -4px rgba(var(--visualizer-rgb, 216, 179, 94), 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(var(--visualizer-rgb, 216, 179, 94), 0), 0 8px 24px -2px rgba(var(--visualizer-rgb, 216, 179, 94), 0.45);
+  }
+}
+
+.axiar-play-glow {
+  animation: axiar-play-glow 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+:root[data-quality="low"] .axiar-card-hover:hover,
+:root[data-quality="low"] .axiar-row-hover:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-quality="low"] .axiar-play-glow {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* Smooth panel hover glow for left sidebar & right queue drawer */
+.axiar-nav-item {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, color 160ms ease;
+}
+
+.axiar-nav-item:hover {
+  transform: translateX(3px);
+}
+
+.axiar-nav-item:active {
+  transform: translateX(1px) scale(0.97);
+}
+
+/* Clean minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+/* Electron seamless integrated Windows/macOS titlebar drag regions */
+:root {
+  --axiar-titlebar-h: 0px;
+}
+
+.axiar-electron {
+  --axiar-titlebar-h: 36px;
+}
+
+.axiar-titlebar-drag {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.axiar-titlebar-nodrag {
+  -webkit-app-region: no-drag;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

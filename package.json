@@ -1,0 +1,95 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "7.0.0",
+  "description": "AXIAR v7.0 - Ultimate Music Streaming & Listening Experience",
+  "author": "AXIAR Studio",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "NODE_ENV=production tsx server.ts",
+    "build": "vite build",
+    "build:exe": "node scripts/build-win-exe.mjs",
+    "build:exe:win7": "node scripts/build-win-exe.mjs --win7",
+    "build:portable": "node scripts/build-win-exe.mjs --portable",
+    "build:apk": "node scripts/build-android-apk.mjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-exe server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "tsx": "^4.21.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.1.1",
+    "firebase": "^13.4.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "build": {
+    "appId": "com.axiar.music",
+    "productName": "AXIAR",
+    "protocols": [
+      {
+        "name": "AXIAR Music",
+        "schemes": [
+          "axiar"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist-exe"
+    },
+    "files": [
+      "dist/**/*",
+      "electron-main.cjs",
+      "electron-local-server.cjs",
+      "preload.cjs",
+      "axiar-discord-rpc.mjs",
+      "public/pwa-512x512.png",
+      "public/favicon.ico",
+      "public/assets/aistudio/image_9e1e0d89.png"
+    ],
+    "win": {
+      "signAndEditExecutable": true,
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/favicon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AXIAR",
+      "installerIcon": "public/favicon.ico",
+      "uninstallerIcon": "public/favicon.ico",
+      "installerHeaderIcon": "public/favicon.ico",
+      "artifactName": "AXIAR Setup.exe"
+    }
+  }
+}

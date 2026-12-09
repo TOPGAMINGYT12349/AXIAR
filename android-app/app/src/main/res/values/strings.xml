@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AXIAR</string>
+    <string name="auto_channel_name">AXIAR Playback &amp; Android Auto</string>
+    <string name="auto_channel_desc">Controls active music playback, lockscreen transport, and Android Auto head-unit audio.</string>
+</resources>
